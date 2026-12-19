@@ -1,0 +1,39 @@
+name: Assignment-01
+
+# Define the trigger event
+on:
+  push:
+    branches: [assignment-01]
+
+jobs:
+  build-and-run:
+
+    runs-on: ubuntu-24.04
+
+    env:
+      CROSS_COMPILE: aarch64-linux-gnu-
+
+    steps:
+      # Download your repository code onto the runner
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt install -y \
+          gcc-aarch64-linux-gnu \
+          binutils-aarch64-linux-gnu \
+          qemu-user \
+          file
+
+      - name: Build 
+        working-directory: ./01-toolchain
+        run: make clean && make
+    
+      - name: Run Makefile
+        working-directory: ./01-toolchain
+        run: make run \
+             file hello \
+             file libmessage.so \
+             make inspect 

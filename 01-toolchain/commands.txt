@@ -1,0 +1,29 @@
+# 1. Select cross-compiler
+export CROSS_COMPILE=aarch64-linux-gnu-
+
+# 2. Verify compiler
+${CROSS_COMPILE}gcc --version
+
+# 3. Clean previous build
+make clean
+
+# 4. Build executable and shared library
+make
+
+# 5. Verify Architecture
+file hello
+file libmessage.so
+
+# 6. Inspecting Dependencies 
+${CROSS_COMPILE}readelf -d hello
+
+# 7. Inspecting Symbols
+${CROSS_COMPILE}readelf -Ws hello 
+${CROSS_COMPILE}readelf -Ws hello | grep -e "print"
+
+${CROSS_COMPILE}readelf -Ws libmessage.so
+${CROSS_COMPILE}readelf -Ws libmessage.so | grep -e "print"
+
+
+# 8. Inspect runtime search path
+${CROSS_COMPILE}readelf -d hello | grep -E 'RPATH|RUNPATH'
