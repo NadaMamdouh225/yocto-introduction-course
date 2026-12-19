@@ -33,7 +33,4 @@ jobs:
     
       - name: Run Makefile
         working-directory: ./01-toolchain
-        run: make run \
-             file hello \
-             file libmessage.so \
-             make inspect 
+        run: make run && make inspect 
